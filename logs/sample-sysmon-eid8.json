@@ -1,0 +1,112 @@
+{
+  "_index": ".ds-wazuh-events-v5-system-activity-000001",
+  "_id": "GPMcLAKnTxW3mJPe_QEQNcWkRuE",
+  "_version": 1,
+  "_score": null,
+  "_source": {
+    "wazuh": {
+      "protocol": {
+        "queue": 102,
+        "location": "EventChannel"
+      },
+      "agent": {
+        "groups": [
+          "default"
+        ],
+        "host": {
+          "architecture": "x86_64",
+          "hostname": "WIN11VICTIM",
+          "os": {
+            "name": "Microsoft Windows 11 Enterprise Evaluation",
+            "platform": "windows",
+            "type": "windows",
+            "version": "10.0.26300.9457"
+          }
+        },
+        "id": "003",
+        "name": "Win11Victim",
+        "version": "v5.0.0"
+      },
+      "cluster": {
+        "name": "wazuh",
+        "node": "node01"
+      },
+      "event": {
+        "id": "d45809ba-404b-4fa7-b48b-b53547f0c997"
+      },
+      "integration": {
+        "category": "system-activity",
+        "name": "windows",
+        "decoders": [
+          "decoder/core-wazuh-message/0",
+          "decoder/windows-event/0",
+          "decoder/windows-sysmon/0"
+        ]
+      },
+      "space": {
+        "name": "standard"
+      }
+    },
+    "event": {
+      "original": "<Event xmlns='http://schemas.microsoft.com/win/2004/08/events/event'><System><Provider Name='Microsoft-Windows-Sysmon' Guid='{5770385f-c22a-43e0-bf4c-06f5698ffbd9}'/><EventID>8</EventID><Version>2</Version><Level>4</Level><Task>8</Task><Opcode>0</Opcode><Keywords>0x8000000000000000</Keywords><TimeCreated SystemTime='2026-12-21T00:07:18.9361514Z'/><EventRecordID>147</EventRecordID><Correlation/><Execution ProcessID='8944' ThreadID='4004'/><Channel>Microsoft-Windows-Sysmon/Operational</Channel><Computer>Win11Victim</Computer><Security UserID='S-1-5-18'/></System><EventData><Data Name='RuleName'>-</Data><Data Name='UtcTime'>2026-12-21 00:07:18.934</Data><Data Name='SourceProcessGuid'>{b44288a7-5e0a-6b28-1200-000000000300}</Data><Data Name='SourceProcessId'>1056</Data><Data Name='SourceImage'>C:\\Windows\\System32\\dwm.exe</Data><Data Name='TargetProcessGuid'>{b44288a7-5e08-6b28-0900-000000000300}</Data><Data Name='TargetProcessId'>712</Data><Data Name='TargetImage'>C:\\Windows\\System32\\csrss.exe</Data><Data Name='NewThreadId'>8008</Data><Data Name='StartAddress'>0xFFFFF8037B70D220</Data><Data Name='StartModule'>-</Data><Data Name='StartFunction'>-</Data><Data Name='SourceUser'>Window Manager\\DWM-1</Data><Data Name='TargetUser'>NT AUTHORITY\\SYSTEM</Data></EventData></Event>",
+      "code": "8",
+      "start": "2026-12-21T00:07:18.9361514Z",
+      "dataset": "sysmon",
+      "kind": "event",
+      "outcome": "success",
+      "type": [
+        "change"
+      ],
+      "category": [
+        "process"
+      ],
+      "action": "injected"
+    },
+    "@timestamp": "2026-12-21T00:07:31.599617813Z",
+    "log": {
+      "level": "information"
+    },
+    "host": {
+      "name": "Win11Victim"
+    },
+    "source": {
+      "user": {
+        "name": "Window Manager\\DWM-1"
+      }
+    },
+    "message": "CreateRemoteThread TargetProcessId=712 StartAddress=0xFFFFF8037B70D220",
+    "process": {
+      "entity_id": "{b44288a7-5e0a-6b28-1200-000000000300}",
+      "pid": 1056,
+      "executable": "C:\\Windows\\System32\\dwm.exe",
+      "name": "dwm.exe"
+    },
+    "user": {
+      "id": "S-1-5-18"
+    },
+    "rule": {
+      "name": "-"
+    },
+    "file": {
+      "path": "C:\\Windows\\System32\\csrss.exe",
+      "name": "csrss.exe",
+      "directory": "C:\\Windows\\System32"
+    }
+  },
+  "fields": {
+    "@timestamp": [
+      "2026-12-21T00:07:31.599617813Z"
+    ],
+    "event.start": [
+      "2026-12-21T00:07:18.936Z"
+    ]
+  },
+  "highlight": {
+    "event.code": [
+      "@opensearch-dashboards-highlighted-field@8@/opensearch-dashboards-highlighted-field@"
+    ]
+  },
+  "sort": [
+    1797811651599617813
+  ]
+}
