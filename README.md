@@ -1,6 +1,6 @@
 # Wazuh v5.0.0 + Sysmon SOC Detection Home Lab
 
-An isolated, end-to-end detection engineering and threat-hunting lab built in VirtualBox to simulate adversary reconnaissance, collect deep Windows endpoint telemetry via Sysmon, and triage events in Wazuh SIEM.
+An isolated, end-to-end detection and threat-hunting lab built in VirtualBox to simulate adversary reconnaissance and failed logons, collect Windows endpoint telemetry, and triage events in Wazuh SIEM.
 
 ## Architecture & Network Topology
 
@@ -22,3 +22,30 @@ All three virtual machines operate on an isolated VirtualBox Host-Only network (
      <location>Microsoft-Windows-Sysmon/Operational</location>
      <log_format>eventchannel</log_format>
    </localfile>
+   ```
+
+## Failed Logon Test
+
+I created a local test account (`testlab`) and entered wrong passwords with `runas /user:testlab cmd`.
+
+**Findings**
+
+- Windows recorded **Event ID 4625** (failed logon) in the Security log.
+- Wazuh collected the events, found in Discover with `event.code: "4625"`.
+- The target account was `testlab`, attempted from the `vboxuser` session.
+- **SubStatus `0xC000006A`:** the username exists but the password was wrong.
+- **Logon Type 2:** interactive logon.
+
+This was a manual test and search. I did not create a custom detection rule.
+
+**Windows Event Viewer**
+
+![Event Viewer showing 4625 events](4625-event-viewer.png)
+
+**Wazuh Discover search**
+
+![Wazuh search for event code 4625](4625-wazuh-search.png)
+
+**Event details**
+
+![Wazuh event details](4625-wazuh-details.png)
